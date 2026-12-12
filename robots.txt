@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# Cuando tengas dominio definitivo, añade:
+# Sitemap: https://TU-DOMINIO/sitemap.xml

@@ -1,0 +1,11 @@
+# Cloudflare Pages (en GitHub Pages este archivo se ignora)
+/MZB/versions.json
+  Cache-Control: no-cache
+/version.json
+  Cache-Control: no-cache
+  Content-Type: application/json; charset=utf-8
+/MZB/MZB-*
+  Content-Disposition: attachment
+  X-Content-Type-Options: nosniff
+/assets/*
+  Cache-Control: public, max-age=604800

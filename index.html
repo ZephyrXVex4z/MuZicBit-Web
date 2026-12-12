@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MuZicBit — Reproductor de música offline Hi-Res para Android · Descargas oficiales</title>
+<meta name="description" content="Sitio oficial de MuZicBit, reproductor de música local Hi-Res para Android 8.0 o superior: audio hasta 32-bit / 384 kHz, ecualizador DSP de 32 bits, letras palabra por palabra y sin telemetría ni anuncios. Descarga cualquier versión del APK.">
+<meta name="theme-color" content="#07080a">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow">
+<script>(function(d){d.classList.remove("no-js");d.classList.add("js");try{var p=JSON.parse(localStorage.getItem("mzb:prefs")||"{}");if(p.accent)d.style.setProperty("--accent",p.accent);if(p.reduce)d.classList.add("reduce-motion");if(p.grain===false)d.classList.add("no-grain");if(p.ambient===false)d.classList.add("no-ambient");if(p.lite)d.classList.add("lite")}catch(e){}})(document.documentElement)</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MuZicBit">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="MuZicBit — Reproductor de música offline Hi-Res para Android">
+<meta property="og:description" content="Reproductor Hi-Res para Android, sin telemetría ni anuncios. Centro oficial de descargas de todas las versiones.">
+<meta property="og:image" content="assets/img/og-muzicbit.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logotipo de MuZicBit sobre una forma de onda">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MuZicBit — Reproductor de música offline Hi-Res para Android">
+<meta name="twitter:description" content="Reproductor Hi-Res para Android, sin telemetría ni anuncios. Centro oficial de descargas de todas las versiones.">
+<meta name="twitter:image" content="assets/img/og-muzicbit.png">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preload" href="MZB/versions.json" as="fetch" type="application/json" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MuZicBit","operatingSystem":"Android","applicationCategory":"MultimediaApplication","description":"Reproductor de música offline Hi-Res para Android.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<canvas class="ambient" id="ambient" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+<header class="topbar" data-topbar>
+  <a class="brand press" href="#top" aria-label="MuZicBit, inicio">
+    <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#mzb-mark"/></svg>
+    <span class="brand__name">MuZic<b>Bit</b></span>
+    <span class="brand__ver" data-brand-ver hidden></span>
+  </a>
+  <nav class="topnav" aria-label="Secciones">
+    <a href="#caracteristicas">Características</a>
+    <a href="#descargas">Descargas</a>
+    <a href="#instalar">Instalar</a>
+    <a href="#historial">Historial</a>
+    <a href="#acerca">Acerca</a>
+    <a href="#faq">Preguntas</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <div class="topbar__actions">
+    <a class="btn btn--glass btn--sm ripple press topbar__dl" href="#descargas" aria-label="Ir a descargas">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Descargar</span>
+    </a>
+    <button class="icon-btn press" type="button" data-drawer-open aria-label="Ajustes de la página" aria-controls="drawer" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+    </button>
+    <button class="icon-btn press menu-btn" type="button" data-menu-open aria-label="Abrir menú" aria-controls="mobile-nav" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" aria-label="Menú" hidden>
+  <ol>
+    <li><a href="#caracteristicas" style="--i:0"><span>01</span>Características</a></li>
+    <li><a href="#descargas" style="--i:1"><span>02</span>Descargas</a></li>
+    <li><a href="#instalar" style="--i:2"><span>03</span>Cómo instalar</a></li>
+    <li><a href="#historial" style="--i:3"><span>04</span>Historial</a></li>
+    <li><a href="#acerca" style="--i:4"><span>05</span>Acerca</a></li>
+    <li><a href="#faq" style="--i:5"><span>06</span>Preguntas</a></li>
+    <li><a href="#contacto" style="--i:6"><span>07</span>Contacto</a></li>
+  </ol>
+</nav>
+
+<nav class="rail" aria-label="Progreso por secciones">
+  <a href="#top" aria-label="Inicio"></a><a href="#caracteristicas" aria-label="Características"></a><a href="#descargas" aria-label="Descargas"></a><a href="#instalar" aria-label="Cómo instalar"></a><a href="#historial" aria-label="Historial"></a><a href="#acerca" aria-label="Acerca"></a><a href="#faq" aria-label="Preguntas"></a><a href="#contacto" aria-label="Contacto"></a>
+</nav>
+
+<main id="main">
+
+<!-- HERO · título por letras + campo de partículas-glifo (ZB) -->
+<section class="hero" id="top" data-hero aria-labelledby="hero-title">
+  <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+  <div class="hero__inner">
+    <p class="eyebrow"><span class="dot-live" aria-hidden="true"></span><span class="hide-sm">Reproductor de música · </span>Hi-Res · Offline · Android 8.0+</p>
+    <h1 class="hero__title" id="hero-title">
+      <span class="sr-only">MuZicBit</span>
+      <span class="hero__line" data-split aria-hidden="true">MuZic</span>
+      <span class="hero__line hero__line--outline" data-split aria-hidden="true">Bit</span>
+    </h1>
+    <p class="hero__tagline">Tu música local, hasta 32-bit / 384 kHz.</p>
+    <p class="hero__lead">Reproductor para Android creado por Zephyr, sin telemetría, cookies ni anuncios. Las funciones en línea son opcionales y vienen apagadas. Hecho para <span class="rotator" data-rotator>escuchar sin conexión</span></p>
+    <div class="hero__cta">
+      <a class="btn btn--primary btn--lg ripple press" href="#descargas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>DESCARGAR MuZicBit
+      </a>
+      <a class="btn btn--glass btn--lg ripple press" href="#acerca">CONOCER EL PROYECTO<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
+    </div>
+    <div class="hero__tools" role="group" aria-label="Controles de las partículas">
+      <button class="chip press" type="button" data-hero-act="scatter">Dispersar</button>
+      <button class="chip press" type="button" data-hero-act="assemble">Reagrupar</button>
+      <button class="chip press" type="button" data-hero-act="cycle">Cambiar forma</button>
+      <button class="chip chip--icon press" type="button" data-hero-act="reset" aria-label="Reiniciar animación"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg></button>
+    </div>
+  </div>
+  <dl class="hero__stats" aria-live="polite">
+    <div><dt>Versión actual</dt><dd data-stat-ver><span class="spinner" aria-hidden="true"></span><span class="sr-only">Consultando versiones…</span></dd></div>
+    <div><dt>Versiones publicadas</dt><dd data-stat-count>—</dd></div>
+    <div><dt>Requiere</dt><dd>Android 8.0+</dd></div>
+    <div><dt>Anuncios</dt><dd>Ninguno</dd></div>
+  </dl>
+  <div class="scroll-cue" aria-hidden="true"><span></span></div>
+</section>
+
+<!-- 01 · CARACTERÍSTICAS -->
+<section class="lab" id="caracteristicas" aria-labelledby="feat-title">
+  <header class="lab__head reveal">
+    <p class="lab__index">01 / Características</p>
+    <h2 id="feat-title">Seis pilares, en detalle</h2>
+    <p class="lab__desc">Cada panel es interactivo: tócalo, arrástralo o ajusta sus controles. Los cambios de cada versión se detallan en sus notas, dentro del centro de descargas.</p>
+  </header>
+  <div class="grid grid--3">
+
+    <article class="demo" id="mz-offline" aria-labelledby="mz1">
+      <div class="demo__head"><h3 id="mz1">Reproducción sin conexión</h3><span class="demo__tag">MZ-01</span><p>100% offline salvo funciones opcionales (letras, actualizaciones, Last.fm y asistente IA). Todas vienen apagadas y solo se conectan si tú las activas.</p></div>
+      <div class="demo__stage st-offline" data-offline>
+        <svg class="st-offline__sig" viewBox="0 0 48 48" aria-hidden="true"><path class="w3" d="M6 19a26 26 0 0 1 36 0"/><path class="w2" d="M12.5 25.5a17 17 0 0 1 23 0"/><path class="w1" d="M19 32a8 8 0 0 1 10 0"/><circle cx="24" cy="38" r="2.6"/><path class="slash" d="M9 9l30 30"/></svg>
+        <div class="st-offline__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="st-offline__bar" aria-hidden="true"><span></span></div>
+        <p class="st-offline__state" data-offline-state aria-live="polite">Con conexión · tu música se reproduce desde el dispositivo</p>
+      </div>
+      <div class="demo__controls">
+        <label class="switch"><input type="checkbox" checked data-offline-toggle><span class="switch__ui"></span><span>Conexión a internet</span></label>
+      </div>
+    </article>
+
+    <article class="demo" id="mz-formats" aria-labelledby="mz2" style="--d:1">
+      <div class="demo__head"><h3 id="mz2">Diferentes formatos de audio</h3><span class="demo__tag">MZ-02</span><p>FLAC, WAV, AIFF, ALAC, MP3, AAC/M4A, OGG, OPUS y DSD, con un decodificador propio que lleva ALAC y DSD a PCM de 32 bits en coma flotante.</p></div>
+      <div class="demo__stage st-formats" data-formats>
+        <ul class="st-formats__grid" data-formats-grid aria-hidden="true"></ul>
+        <span class="stage-hint">Acerca el cursor o toca</span>
+      </div>
+      <div class="demo__controls"><p class="ctl-note">También lee MKA y WebM. WMA, APE, WavPack y TTA se detectan pero no se reproducen.</p></div>
+    </article>
+
+    <article class="demo" id="mz-ui" aria-labelledby="mz4" style="--d:2">
+      <div class="demo__head"><h3 id="mz4">Interfaz personalizable</h3><span class="demo__tag">MZ-04</span><p>Material 3 Expressive con tema Automático, Claro, Oscuro o Negro AMOLED, color de acento, 10 tipografías incluidas o las tuyas (.ttf, .otf, .ttc) y pestañas en el orden que quieras. Pruébalo aquí: elige un acento y la página cambia.</p></div>
+      <div class="demo__stage st-ui">
+        <div class="st-ui__preview" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><use href="#mzb-mark-live"/></svg>
+          <div><p class="st-ui__name">MuZic<b>Bit</b></p><p class="st-ui__sub" data-accent-name>Ámbar Hi-Res</p></div>
+        </div>
+        <div class="swatches" role="radiogroup" aria-label="Color de acento de la página" data-swatches></div>
+      </div>
+      <div class="demo__controls">
+        <p class="ctl-note">Se guarda en este navegador.</p>
+        <button class="btn-reset" type="button" data-accent-reset><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg>Reiniciar</button>
+      </div>
+    </article>
+
+    <article class="demo demo--wide" id="mz-hires" aria-labelledby="mz3">
+      <div class="demo__head"><h3 id="mz3">Calidad Hi-Res</h3><span class="demo__tag">MZ-03</span><p>Hasta 32-bit / 384 kHz, con salida PCM en coma flotante y sin remuestreo innecesario. Reproducción sin pausas entre pistas (gapless), fundido configurable de 0 a 12 s y cola editable. Ilustración: sube la resolución y la onda se acerca a la señal original.</p></div>
+      <div class="demo__stage st-wave"><canvas data-wave aria-hidden="true"></canvas><span class="stage-badge" data-wave-badge>Resolución media</span></div>
+      <div class="demo__controls">
+        <label class="ctl ctl--grow"><span>Resolución</span><output data-wave-out>×16</output><input type="range" min="4" max="96" step="1" value="16" data-wave-res aria-label="Resolución de muestreo de la ilustración"></label>
+        <label class="switch"><input type="checkbox" checked data-wave-ref><span class="switch__ui"></span><span>Señal original</span></label>
+        <button class="btn-reset" type="button" data-wave-reset><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg>Reiniciar</button>
+      </div>
+    </article>
+
+    <article class="demo" id="mz-indie" aria-labelledby="mz5" style="--d:1">
+      <div class="demo__head"><h3 id="mz5">Desarrollo independiente</h3><span class="demo__tag">MZ-05</span><p>Creado por Zephyr con Kotlin, Jetpack Compose y Media3. Incluye MuZicBit Shell, una terminal con autocompletado, macros y scripts .zx para controlar toda la app.</p></div>
+      <div class="demo__stage st-term" data-term aria-hidden="true"><pre data-term-out></pre></div>
+      <div class="demo__controls">
+        <p class="ctl-note">Comandos reales de MuZicBit Shell.</p>
+        <button class="btn-reset" type="button" data-term-replay><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg>Repetir</button>
+      </div>
+    </article>
+
+    <article class="demo" id="mz-updates" aria-labelledby="mz6">
+      <div class="demo__head"><h3 id="mz6">Actualizaciones periódicas</h3><span class="demo__tag">MZ-06</span><p>Si aceptas al iniciar, la app consulta un archivo de versión por HTTPS, sin cookies ni identificadores, y te avisa cuando hay una nueva. La lista se lee en vivo del índice de versiones.</p></div>
+      <div class="demo__stage st-updates"><ol class="st-updates__list" data-updates><li class="st-updates__empty"><span class="spinner" aria-hidden="true"></span> Consultando…</li></ol></div>
+      <div class="demo__controls"><a class="btn btn--ghost btn--sm ripple press" href="#historial">Ver historial completo<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+    </article>
+
+    <article class="demo demo--wide" id="mz-lens" aria-labelledby="mz7" style="--d:1">
+      <div class="demo__head"><h3 id="mz7">Mira de cerca</h3><span class="demo__tag">3D-03</span><p>Una lente de vidrio calculada en WebGL refracta el panel. En la app, el laboratorio de audio mide sonoridad LUFS (ITU-R BS.1770-4) y picos reales.</p></div>
+      <div class="demo__stage lens-stage" data-lens>
+        <canvas tabindex="0" aria-label="Lente de refracción; usa las flechas para moverla"></canvas>
+        <div class="lens-fallback"><p>MuZicBit<span>HI-RES · OFFLINE · ANDROID</span></p></div>
+      </div>
+      <div class="demo__controls">
+        <label class="ctl"><span>Índice (IOR)</span><output data-out="ior">1.42</output><input type="range" min="1.05" max="2" step="0.01" value="1.42" data-lens-p="ior" aria-label="Índice de refracción"></label>
+        <label class="ctl"><span>Aberración</span><output data-out="ca">0.014</output><input type="range" min="0" max="0.04" step="0.001" value="0.014" data-lens-p="ca" aria-label="Aberración cromática"></label>
+        <label class="ctl"><span>Radio</span><output data-out="radius">0.22</output><input type="range" min="0.1" max="0.4" step="0.01" value="0.22" data-lens-p="radius" aria-label="Radio de la lente"></label>
+      </div>
+    </article>
+  </div>
+
+  <!-- 01 · Más a fondo: módulos reales de la app (del código fuente) -->
+  <header class="lab__head lab__head--sub reveal" id="funciones">
+    <p class="lab__index">01.B / Dentro de la app</p>
+    <h2 id="mods-title">Mucho más que reproducir</h2>
+    <p class="lab__desc">Las funciones principales de MuZicBit. Las marcadas como BETA siguen en desarrollo y las de red están apagadas por defecto.</p>
+  </header>
+  <div class="mods-bar reveal">
+    <div class="seg" role="group" aria-label="Filtrar funciones por tema" data-mods-filter>
+      <button type="button" aria-pressed="true" data-g="all">Todas</button><button type="button" aria-pressed="false" data-g="audio">Audio</button><button type="button" aria-pressed="false" data-g="lyr">Letras</button><button type="button" aria-pressed="false" data-g="lib">Biblioteca</button><button type="button" aria-pressed="false" data-g="net">Conectividad</button><button type="button" aria-pressed="false" data-g="beta">BETA</button>
+    </div>
+    <p class="ctl-note" data-mods-count aria-live="polite">11 funciones</p>
+  </div>
+  <div class="grid grid--3 mods" data-mods aria-labelledby="mods-title">
+
+    <article class="demo mod" data-g="audio" aria-labelledby="m-eq">
+      <div class="demo__head"><h3 id="m-eq">Ecualizador DSP de 32 bits</h3><span class="demo__tag">EQ-01</span><p>Procesador propio con filtros Biquad IIR en coma flotante de 32 bits.</p></div>
+      <div class="demo__stage st-eq" data-eq>
+        <svg class="st-eq__svg" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path class="st-eq__grid" d="M0 60H300M0 30H300M0 90H300"/><path class="st-eq__fill" data-eq-fill/><path class="st-eq__line" data-eq-line/></svg>
+        <span class="stage-badge" data-eq-badge>Plano</span>
+      </div>
+      <div class="demo__controls st-eq__ctl">
+        <label class="ctl"><span>Graves</span><output data-eq-o="0">0 dB</output><input type="range" min="-12" max="12" step="1" value="0" data-eq-b="0" aria-label="Graves (ilustración)"></label>
+        <label class="ctl"><span>Medios</span><output data-eq-o="1">0 dB</output><input type="range" min="-12" max="12" step="1" value="0" data-eq-b="1" aria-label="Medios (ilustración)"></label>
+        <label class="ctl"><span>Agudos</span><output data-eq-o="2">0 dB</output><input type="range" min="-12" max="12" step="1" value="0" data-eq-b="2" aria-label="Agudos (ilustración)"></label>
+      </div>
+      <div class="demo__body"><ul class="facts" role="list">
+        <li><span class="fx-kicker">Modo Básico</span><p>Graves, medios, agudos, refuerzo de bajos, virtualizador estéreo y ganancia.</p></li>
+        <li><span class="fx-kicker">Modo Avanzado</span><p>De 10 a 31 bandas paramétricas (frecuencia, ganancia y Q), preamplificador, limitador anti-clipping, balance L/R y gráfica en tiempo real.</p></li>
+        <li><span class="fx-kicker">Presets</span><p>13 incluidos, más los tuyos: importación y exportación en JSON y asignación automática por canción o álbum.</p></li>
+      </ul></div>
+    </article>
+
+    <article class="demo mod" data-g="lyr" aria-labelledby="m-lyr" style="--d:1">
+      <div class="demo__head"><h3 id="m-lyr">Letras palabra por palabra</h3><span class="demo__tag">LY-01</span><p>Sincronía por palabra o por línea, con un reloj suave a 60 FPS.</p></div>
+      <div class="demo__stage st-lyr" data-lyr aria-hidden="true">
+        <p class="st-lyr__line is-past">Tu música, en tu dispositivo,</p>
+        <p class="st-lyr__line is-now" data-lyr-now></p>
+        <p class="st-lyr__line">sin anuncios y sin conexión.</p>
+      </div>
+      <div class="demo__body"><ul class="facts" role="list">
+        <li><span class="fx-kicker">Formatos</span><p>.lrc, LRC mejorado, TTML, RichSync JSON y QRC, YRC o KRC en texto plano. Los archivos cifrados se rechazan con un aviso.</p></li>
+        <li><span class="fx-kicker">Estilos</span><p>Presets Pixel, Apple, Neón, Karaoke y Minimal, con fuentes, colores, degradados y panel al 50%, al 64% o a pantalla completa.</p></li>
+        <li><span class="fx-kicker">En línea (opcional)</span><p>Búsqueda en LRCLIB con modo «Solo Wi-Fi», caché offline e importación de letras locales por lotes.</p></li>
+      </ul></div>
+    </article>
+
+    <article class="demo mod" data-g="audio" aria-labelledby="m-sv" style="--d:2">
+      <div class="demo__head"><h3 id="m-sv">Volumen seguro</h3><span class="demo__tag">SV-01</span><p>Protección auditiva con límites independientes para altavoz, auriculares con cable, Bluetooth y DAC USB.</p></div>
+      <div class="demo__body"><ul class="facts" role="list">
+        <li><span class="fx-kicker">Límites</span><p>Tope por salida del 30% al 100%, más un techo digital de −6 a 0 dBFS cuando el preamplificador, el EQ o ReplayGain lo superan.</p></li>
+        <li><span class="fx-kicker">Picos y saltos</span><p>Presets Seguro, Equilibrado y Sin límite, normalización LUFS, modo noche y arranque suave de 1 a 3 s.</p></li>
+        <li><span class="fx-kicker">Exposición</span><p>Gráficos diarios y semanales y bloqueo opcional con PIN. Es una estimación, no un dispositivo médico.</p></li>
+      </ul></div>
+    </article>
+
+    <article class="demo mod" data-g="lib" aria-labelledby="m-lib">
+      <div class="demo__head"><h3 id="m-lib">Biblioteca por carpetas</h3><span class="demo__tag">LB-01</span><p>Elige una o varias carpetas y MuZicBit las escanea con sus subcarpetas, optimizado para más de 10,000 canciones.</p></div>
+      <div class="demo__body"><ul class="facts" role="list">
+        <li><span class="fx-kicker">Pestañas</span><p>Reproduciendo ahora, Canciones, Álbumes, Artistas, Sencillos, Carpetas, Playlists y Favoritos, en el orden y con la visibilidad que elijas.</p></li>
+        <li><span class="fx-kicker">Organización</span><p>Playlists inteligentes, «Sencillos» que se excluyen de Álbumes, valoraciones y explorador de archivos con almacenamiento interno, SD y USB.</p></li>
+        <li><span class="fx-kicker">Herramientas</span><p>Editor de etiquetas para FLAC, MP3 y M4A/ALAC, duplicados por SHA-256, álbumes incompletos y archivos dañados.</p></li>
+      </ul></div>
+    </article>
+
+    <article class="demo mod" data-g="net" aria-labelledby="m-cast" style="--d:1">
+      <div class="demo__head"><h3 id="m-cast">Cast, Android Auto y widgets</h3><span class="demo__tag">CX-01</span><p>Tu biblioteca local, también fuera del teléfono.</p></div>
+      <div class="demo__body"><ul class="facts" role="list">
+        <li><span class="fx-kicker">Chromecast</span><p>Servidor local temporal con un token por sesión, que solo sirve la cola activa. Conversión opcional (BETA) de pistas incompatibles.</p></li>
+        <li><span class="fx-kicker">En el coche</span><p>Compatible con Android Auto como app multimedia, con controles en la notificación, la pantalla de bloqueo y los auriculares.</p></li>
+        <li><span class="fx-kicker">Inicio</span><p>Widgets de 4×1 y 4×2 y accesos directos a Aleatorio, Ecualizador, Terminal y Buscar.</p></li>
+      </ul></div>
+    </article>
+
+    <article class="demo mod" data-g="beta" aria-labelledby="m-dj" style="--d:2">
+      <div class="demo__head"><h3 id="m-dj">Modo DJ <span class="badge badge--pre">BETA</span></h3><span class="demo__tag">DJ-01</span><p>Un motor de audio independiente del reproductor principal, con dos decks y crossfader.</p></div>
+      <div class="demo__body"><ul class="facts" role="list">
+        <li><span class="fx-kicker">Análisis</span><p>Detección de BPM (65 a 185), rejilla de beats, tonalidad en notación Camelot y energía de cada pista.</p></li>
+        <li><span class="fx-kicker">AutoDJ</span><p>Ordena por armonía, BPM o energía y crea transiciones con ajuste de tempo de hasta ±8%.</p></li>
+        <li><span class="fx-kicker">Mezclas</span><p>Constructor de mezclas que exporta a WAV de 24 o 32 bits, AAC/M4A o FLAC.</p></li>
+      </ul></div>
+    </article>
+
+    <article class="demo mod" data-g="net" aria-labelledby="m-lfm">
+      <div class="demo__head"><h3 id="m-lfm">Last.fm y Libre.fm</h3><span class="demo__tag">LF-01</span><p>Opcional y apagado por defecto: tus datos de escucha solo se envían si lo activas.</p></div>
+      <div class="demo__body"><ul class="facts" role="list">
+        <li><span class="fx-kicker">Scrobbling</span><p>Inicio de sesión web oficial, credenciales cifradas en el dispositivo y cola sin conexión que sincroniza hasta 50 pistas por lote.</p></li>
+        <li><span class="fx-kicker">Descubrir</span><p>Paneles «Tu actividad» y «Descubrir», con artistas y canciones similares que puedes reproducir si están en tu biblioteca.</p></li>
+      </ul></div>
+    </article>
+
+    <article class="demo mod" data-g="beta" aria-labelledby="m-ai" style="--d:1">
+      <div class="demo__head"><h3 id="m-ai">Asistente IA <span class="badge badge--pre">BETA</span></h3><span class="demo__tag">AI-01</span><p>Conversa con tu biblioteca usando tu propia clave de API. La app no incluye ninguna.</p></div>
+      <div class="demo__body"><ul class="facts" role="list">
+        <li><span class="fx-kicker">Proveedores</span><p>DeepSeek, Gemini o un servicio compatible con OpenAI, siempre por HTTPS y con un botón «Probar conexión».</p></li>
+        <li><span class="fx-kicker">Privacidad</span><p>Clave cifrada en el dispositivo, vista previa de lo que se enviará y límites de mensajes diarios y de gasto mensual.</p></li>
+        <li><span class="fx-kicker">Acciones</span><p>Reproduce, encola o crea playlists solo después de pedirte confirmación, con opción de deshacer.</p></li>
+      </ul></div>
+    </article>
+
+    <article class="demo mod" data-g="lib" aria-labelledby="m-xp" style="--d:2">
+      <div class="demo__head"><h3 id="m-xp">Tres modos de experiencia</h3><span class="demo__tag">XP-01</span><p>Elige cuánta app quieres ver.</p></div>
+      <div class="demo__stage st-xp" data-xp>
+        <p class="st-xp__k" data-xp-tag>Directo y ligero</p>
+        <p class="st-xp__t" data-xp-title>Simple y básico</p>
+        <p class="st-xp__d" data-xp-desc>Escuchar música local sin configurar demasiado.</p>
+      </div>
+      <div class="demo__controls">
+        <div class="seg" role="group" aria-label="Modo de experiencia" data-xp-seg>
+          <button type="button" aria-pressed="true" data-k="0">Simple</button><button type="button" aria-pressed="false" data-k="1">Avanzado</button><button type="button" aria-pressed="false" data-k="2">Experimental</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="demo mod" data-g="lib" aria-labelledby="m-bk">
+      <div class="demo__head"><h3 id="m-bk">Copias de seguridad</h3><span class="demo__tag">BK-01</span><p>Exporta tu configuración sin conexión y llévala a otro dispositivo.</p></div>
+      <div class="demo__body"><ul class="facts" role="list">
+        <li><span class="fx-kicker">Incluye</span><p>Ajustes, personalización de letras, ecualizador, playlists manuales e inteligentes, favoritos y sencillos.</p></li>
+        <li><span class="fx-kicker">Formato</span><p>Un archivo JSON creado sin conexión que puedes restaurar después, con un resumen de lo recuperado.</p></li>
+      </ul></div>
+    </article>
+
+    <article class="demo mod" data-g="audio" aria-labelledby="m-vis" style="--d:1">
+      <div class="demo__head"><h3 id="m-vis">Reproductor y visualizadores</h3><span class="demo__tag">PL-01</span><p>Formas distintas de ver lo que suena.</p></div>
+      <div class="demo__body"><ul class="facts" role="list">
+        <li><span class="fx-kicker">Esqueumórfico</span><p>Un reproductor tipo consola Hi-Fi con chasis de aluminio cepillado, pantalla OLED/VFD, perillas giratorias de progreso y volumen y LEDs de estado.</p></li>
+        <li><span class="fx-kicker">Visualizador</span><p>Estilos espectro, CAVA, osciloscopio, radial, espejo doble y VU con LUFS, además de paquetes de iconos SVG.</p></li>
+      </ul></div>
+    </article>
+  </div>
+</section>
+
+<!-- 02 · CENTRO DE DESCARGAS -->
+<section class="lab" id="descargas" aria-labelledby="dl-title">
+  <header class="lab__head lab__head--row reveal">
+    <div>
+      <p class="lab__index">02 / Centro de descargas</p>
+      <h2 id="dl-title">Todas las versiones, en un solo lugar</h2>
+      <p class="lab__desc">Elige la versión y el APK que necesitas. Sin registro. Las versiones anteriores se conservan siempre, ordenadas de la más reciente a la más antigua.</p>
+    </div>
+  </header>
+
+  <div class="demo demo--no-cv dl-toolbar">
+    <label class="ctl ctl--grow dl-search"><span>Buscar versión</span><input type="search" inputmode="decimal" placeholder="p. ej. 1.2 o MZB-1.2.0" autocomplete="off" data-dl-filter aria-label="Buscar versión"></label>
+    <div class="ctl ctl--seg"><span id="dl-ch-label">Canal</span><div class="seg" role="group" aria-labelledby="dl-ch-label" data-dl-channel>
+      <button type="button" aria-pressed="true" data-ch="all">Todas</button><button type="button" aria-pressed="false" data-ch="stable">Estables</button><button type="button" aria-pressed="false" data-ch="pre">Pruebas</button>
+    </div></div>
+    <p class="ctl-note dl-source" data-dl-source aria-live="polite"><span class="spinner" aria-hidden="true"></span> Leyendo <code>MZB/versions.json</code>…</p>
+  </div>
+
+  <div class="dl" data-dl aria-busy="true">
+    <div class="dl-latest" data-dl-latest><div class="skel skel--hero" aria-hidden="true"></div></div>
+    <div class="grid grid--3 dl-list" data-dl-list role="list" aria-label="Versiones de MuZicBit"></div>
+    <p class="dl-empty ctl-note" data-dl-noresults hidden>Ninguna versión coincide con la búsqueda o el canal elegido.</p>
+  </div>
+  <p class="ctl-note dl-note">Los APK se publican en <code>/MZB/MZB-x.x.x/</code>. Cada archivo se comprueba antes de mostrarse: si un APK no está en el servidor o está vacío, no aparece como descargable.</p>
+</section>
+
+<!-- CD·09 panel con los archivos de una versión -->
+<div class="expand-backdrop" data-expand-backdrop hidden></div>
+<div class="expand" data-expand role="dialog" aria-modal="true" aria-labelledby="xp-title" hidden><div class="expand__inner"></div></div>
+
+<!-- 03 · CÓMO INSTALAR · TC·06 carrusel + CD·08 tarjetas giratorias -->
+<section class="lab" id="instalar" aria-labelledby="inst-title">
+  <header class="lab__head reveal">
+    <p class="lab__index">03 / Instalación</p>
+    <h2 id="inst-title">Del APK a tu música en seis pasos</h2>
+    <p class="lab__desc">Arrastra el carrusel y toca una tarjeta para girarla. Requiere Android 8.0 o superior. Los nombres exactos de los menús cambian según el fabricante y la versión de Android.</p>
+  </header>
+  <article class="demo demo--no-cv" aria-labelledby="inst-panel">
+    <div class="demo__head"><h3 id="inst-panel">Guía de instalación</h3><span class="demo__tag">IN-01</span><p>Inercia, ajuste magnético y flechas del teclado. Funciona con el dedo y con el ratón.</p></div>
+    <div class="demo__stage st-steps" data-carousel>
+      <div class="car-vp" tabindex="0" aria-roledescription="carrusel" aria-label="Pasos de instalación">
+        <ol class="car-track" role="list">
+          <li class="car-slide"><div class="flip-card step" style="--h1:var(--accent);--h2:var(--accent-2)" role="button" tabindex="0" aria-pressed="false" aria-label="Paso 1: elige la versión. Toca para ver el detalle">
+            <div class="flip-inner"><div class="flip-face step__front"><span class="step__n">01 · Elegir</span><h4>Elige la versión</h4><p>En el centro de descargas, la destacada es la más reciente.</p><span class="step__hint">Toca para girar</span></div>
+            <div class="flip-face flip-back step__back"><p>Si una versión tiene varios APK, abre «Ver archivos» y elige el que corresponda a tu dispositivo. Cada archivo muestra su nombre y, cuando está disponible, su tamaño y su huella SHA-256.</p></div></div></div></li>
+          <li class="car-slide"><div class="flip-card step" style="--h1:var(--accent-3);--h2:var(--accent)" role="button" tabindex="0" aria-pressed="false" aria-label="Paso 2: descarga el APK. Toca para ver el detalle">
+            <div class="flip-inner"><div class="flip-face step__front"><span class="step__n">02 · Descargar</span><h4>Descarga el APK</h4><p>Toca «Descargar». No necesitas cuenta ni registro.</p><span class="step__hint">Toca para girar</span></div>
+            <div class="flip-face flip-back step__back"><p>El archivo se guarda normalmente en la carpeta Descargas. Verás una confirmación en pantalla cuando la descarga empiece.</p></div></div></div></li>
+          <li class="car-slide"><div class="flip-card step" style="--h1:var(--accent-2);--h2:var(--accent-3)" role="button" tabindex="0" aria-pressed="false" aria-label="Paso 3: permite la instalación. Toca para ver el detalle">
+            <div class="flip-inner"><div class="flip-face step__front"><span class="step__n">03 · Permitir</span><h4>Permite la instalación</h4><p>Android pide autorizar la app desde la que abres el APK.</p><span class="step__hint">Toca para girar</span></div>
+            <div class="flip-face flip-back step__back"><p>Al abrir el APK, Android mostrará un aviso para permitir «instalar apps desconocidas» a tu navegador o gestor de archivos. Puedes revocar el permiso después de instalar.</p></div></div></div></li>
+          <li class="car-slide"><div class="flip-card step" style="--h1:var(--accent);--h2:var(--accent-3)" role="button" tabindex="0" aria-pressed="false" aria-label="Paso 4: instala. Toca para ver el detalle">
+            <div class="flip-inner"><div class="flip-face step__front"><span class="step__n">04 · Instalar</span><h4>Instala</h4><p>Abre el archivo descargado y confirma «Instalar».</p><span class="step__hint">Toca para girar</span></div>
+            <div class="flip-face flip-back step__back"><p>Para actualizar, instala la versión nueva sobre la anterior. Si Android indica un conflicto de paquete, consulta las notas de esa versión.</p></div></div></div></li>
+          <li class="car-slide"><div class="flip-card step" style="--h1:var(--accent-3);--h2:var(--accent-2)" role="button" tabindex="0" aria-pressed="false" aria-label="Paso 5: verifica el archivo. Toca para ver el detalle">
+            <div class="flip-inner"><div class="flip-face step__front"><span class="step__n">05 · Verificar</span><h4>Verifica (opcional)</h4><p>Compara la huella SHA-256 con la publicada aquí.</p><span class="step__hint">Toca para girar</span></div>
+            <div class="flip-face flip-back step__back"><p>Si la huella coincide, el APK que descargaste es idéntico al publicado. Puedes copiarla desde la lista de archivos de cada versión.</p></div></div></div></li>
+          <li class="car-slide"><div class="flip-card step" style="--h1:var(--accent);--h2:var(--accent-2)" role="button" tabindex="0" aria-pressed="false" aria-label="Paso 6: primer inicio. Toca para ver el detalle">
+            <div class="flip-inner"><div class="flip-face step__front"><span class="step__n">06 · Configurar</span><h4>Primer inicio</h4><p>Elige tu modo de experiencia y las carpetas de tu música.</p><span class="step__hint">Toca para girar</span></div>
+            <div class="flip-face flip-back step__back"><p>MuZicBit muestra su licencia, te deja elegir entre Simple, Avanzado o Experimental y te pregunta si quieres avisos de nuevas versiones. Después eliges una o varias carpetas y la app las escanea.</p></div></div></div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="demo__controls">
+      <button class="icon-btn ripple press" type="button" data-car-prev aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="dots" data-car-dots></div>
+      <button class="icon-btn ripple press" type="button" data-car-next aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <p class="ctl-note" style="text-align:right">Toca una tarjeta para ver el detalle.</p>
+    </div>
+  </article>
+</section>
+
+<!-- 04 · HISTORIAL (desde MZB/versions.json) · línea de tiempo ligada al scroll -->
+<section class="lab" id="historial" aria-labelledby="hist-title">
+  <header class="lab__head reveal">
+    <p class="lab__index">04 / Historial de versiones</p>
+    <h2 id="hist-title">Cada versión, con su historia</h2>
+    <p class="lab__desc">Se genera automáticamente a partir del mismo índice que usa el centro de descargas. Al desplazarte, la línea avanza contigo.</p>
+  </header>
+  <article class="demo demo--no-cv" aria-labelledby="hist-panel">
+    <div class="demo__head"><h3 id="hist-panel">Línea de tiempo</h3><span class="demo__tag">HI-01</span><p>De la versión más reciente a la más antigua. Ninguna se elimina.</p></div>
+    <div class="demo__stage st-history" data-history-stage>
+      <span class="stage-badge st-history__badge" aria-hidden="true"><span class="fx-kicker">Progreso</span><b data-history-pct>0%</b></span>
+      <div class="st-history__rail" aria-hidden="true"><span></span></div>
+      <ol class="timeline" data-history role="list"><li class="skel" aria-hidden="true"></li></ol>
+    </div>
+    <div class="demo__controls"><p class="ctl-note">Fuente: <code>MZB/versions.json</code> y <code>release.json</code> de cada carpeta.</p></div>
+  </article>
+</section>
+
+<!-- 05 · ACERCA · TC·05 mazo deslizable + TC·04 inclinación táctil -->
+<section class="lab" id="acerca" aria-labelledby="about-title">
+  <header class="lab__head reveal">
+    <p class="lab__index">05 / Acerca de MuZicBit</p>
+    <h2 id="about-title">Hecho por Zephyr, para tu música local</h2>
+    <p class="lab__desc">MuZicBit es un reproductor de música local Hi-Res para Android, creado por Zephyr. Reproduce tu biblioteca sin conexión, con audio de hasta 32-bit / 384 kHz y un ecualizador propio. No tiene telemetría, cookies ni anuncios, y todo lo que usa la red es opcional y viene apagado.</p>
+  </header>
+  <div class="grid grid--3">
+    <article class="demo" aria-labelledby="ab1">
+      <div class="demo__head"><h3 id="ab1">Principios</h3><span class="demo__tag">AB-01</span><p>Desliza la tarjeta hacia cualquier lado para ver el siguiente.</p></div>
+      <div class="demo__stage st-deck">
+        <div class="swipe-stack deck" data-swipe aria-label="Principios de MuZicBit" role="region">
+          <article class="swipe-card principle" style="--h1:var(--accent);--h2:var(--accent-2)" data-title="Privacidad"><span class="stamp stamp--r">Siguiente</span><span class="stamp stamp--l">Siguiente</span><span class="principle__k">Principio · 1 de 5</span><h4>Privacidad</h4><p>Sin telemetría, cookies ni anuncios. Las claves que guardas se cifran en el dispositivo.</p></article>
+          <article class="swipe-card principle" style="--h1:var(--accent-3);--h2:var(--accent)" data-title="Calidad"><span class="stamp stamp--r">Siguiente</span><span class="stamp stamp--l">Siguiente</span><span class="principle__k">Principio · 2 de 5</span><h4>Calidad</h4><p>Decodificación y salida en coma flotante de 32 bits, sin remuestreo innecesario.</p></article>
+          <article class="swipe-card principle" style="--h1:var(--accent-2);--h2:var(--accent-3)" data-title="Control"><span class="stamp stamp--r">Siguiente</span><span class="stamp stamp--l">Siguiente</span><span class="principle__k">Principio · 3 de 5</span><h4>Control</h4><p>Tres modos de experiencia: tú decides cuánta app quieres ver.</p></article>
+          <article class="swipe-card principle" style="--h1:var(--accent);--h2:var(--accent-3)" data-title="Offline primero"><span class="stamp stamp--r">Siguiente</span><span class="stamp stamp--l">Siguiente</span><span class="principle__k">Principio · 4 de 5</span><h4>Offline primero</h4><p>Tu biblioteca vive en tu dispositivo. Internet solo para lo que tú actives.</p></article>
+          <article class="swipe-card principle" style="--h1:var(--accent-3);--h2:var(--accent-2)" data-title="Independencia"><span class="stamp stamp--r">Siguiente</span><span class="stamp stamp--l">Siguiente</span><span class="principle__k">Principio · 5 de 5</span><h4>Independencia</h4><p>Creado y mantenido por Zephyr. Maked by: Zephyr.</p></article>
+        </div>
+      </div>
+      <div class="demo__controls">
+        <button class="icon-btn ripple press" type="button" data-deck-prev aria-label="Principio anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <span class="ctl-note" data-deck-status aria-live="polite">Privacidad</span>
+        <button class="icon-btn ripple press" type="button" data-deck-next aria-label="Principio siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </article>
+
+    <article class="demo" aria-labelledby="ab2" style="--d:1">
+      <div class="demo__head"><h3 id="ab2">Emblema</h3><span class="demo__tag">AB-02</span><p>Arrástralo para inclinarlo. En el móvil puedes usar el giroscopio.</p></div>
+      <div class="demo__stage tt-stage st-emblem" data-touchtilt role="img" aria-label="Emblema de MuZicBit. Arrástralo para inclinarlo">
+        <div class="tt-obj emblem">
+          <span class="tt-shine emblem__shine" aria-hidden="true"></span>
+          <div class="tt-layer emblem__content">
+            <svg class="emblem__mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#mzb-mark-live"/></svg>
+            <p class="emblem__name">MuZic<b>Bit</b></p>
+            <p class="emblem__tags">Hi-Res · Offline · Maked by Zephyr</p>
+          </div>
+        </div>
+      </div>
+      <div class="demo__controls">
+        <button class="btn btn--ghost btn--sm ripple press" type="button" data-gyro>Activar giroscopio</button>
+        <span class="ctl-note" data-gyro-status aria-live="polite">Arrastra el emblema</span>
+      </div>
+    </article>
+
+    <article class="demo" aria-labelledby="ab3" style="--d:2">
+      <div class="demo__head"><h3 id="ab3">Ficha técnica</h3><span class="demo__tag">AB-03</span><p>La app y el sitio oficial, en datos.</p></div>
+      <div class="demo__body">
+        <ul class="facts" role="list">
+          <li><span class="fx-kicker">Requisitos</span><p>Android 8.0 o superior, en procesadores ARM de 64 y 32 bits.</p></li>
+          <li><span class="fx-kicker">Tecnología</span><p>Kotlin, Jetpack Compose con Material 3 Expressive y Media3 (ExoPlayer).</p></li>
+          <li><span class="fx-kicker">Licencia</span><p>Software propietario para uso personal y no comercial, distribuido solo desde su sitio oficial.</p></li>
+          <li><span class="fx-kicker">Esta página</span><p>Descargas directas sin registro. Se publican todas las versiones y se conservan las anteriores.</p></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 06 · PREGUNTAS FRECUENTES -->
+<section class="lab" id="faq" aria-labelledby="faq-title">
+  <header class="lab__head reveal">
+    <p class="lab__index">06 / Preguntas frecuentes</p>
+    <h2 id="faq-title">Antes de instalar</h2>
+    <p class="lab__desc">Instalación, actualizaciones, compatibilidad, formatos de audio y privacidad.</p>
+  </header>
+  <article class="demo demo--no-cv" aria-labelledby="faq-panel">
+    <div class="demo__head"><h3 id="faq-panel">Respuestas rápidas</h3><span class="demo__tag">FAQ</span><p>Filtra por tema o abre cada pregunta.</p></div>
+    <div class="demo__body">
+      <div class="seg" role="group" aria-label="Filtrar preguntas por tema" data-faq-filter>
+        <button type="button" aria-pressed="true" data-g="all">Todas</button><button type="button" aria-pressed="false" data-g="inst">Instalación</button><button type="button" aria-pressed="false" data-g="upd">Actualizaciones</button><button type="button" aria-pressed="false" data-g="comp">Compatibilidad</button><button type="button" aria-pressed="false" data-g="fmt">Formatos</button><button type="button" aria-pressed="false" data-g="priv">Privacidad</button>
+      </div>
+      <div class="faq" data-faq>
+        <details class="qa" data-g="inst"><summary><span class="qa__g">Instalación</span>¿Cómo instalo MuZicBit?</summary><div><p>Descarga el APK desde el <a href="#descargas">centro de descargas</a>, ábrelo en tu dispositivo y confirma la instalación. Si Android lo solicita, permite que tu navegador o gestor de archivos instale apps desconocidas. La <a href="#instalar">guía de seis pasos</a> lo explica con más detalle.</p></div></details>
+        <details class="qa" data-g="inst"><summary><span class="qa__g">Instalación</span>¿Necesito crear una cuenta para descargar?</summary><div><p>No. Todas las descargas son directas y no requieren registro.</p></div></details>
+        <details class="qa" data-g="inst"><summary><span class="qa__g">Instalación</span>Una versión tiene varios APK. ¿Cuál elijo?</summary><div><p>Algunas versiones pueden publicarse en variantes distintas. Abre «Ver archivos» en esa versión: cada APK aparece por separado con su nombre y su descripción, si la tiene. Elige el que se indique para tu dispositivo en las notas de la versión.</p></div></details>
+        <details class="qa" data-g="inst"><summary><span class="qa__g">Instalación</span>¿Cómo sé que el archivo no fue modificado?</summary><div><p>Cuando la huella SHA-256 está publicada, puedes copiarla desde la lista de archivos y compararla con la del APK descargado usando cualquier aplicación de verificación de sumas.</p></div></details>
+        <details class="qa" data-g="upd"><summary><span class="qa__g">Actualizaciones</span>¿Cómo actualizo a una versión nueva?</summary><div><p>Descarga el APK de la versión más reciente e instálalo sobre la que ya tienes. Las versiones nuevas se publican siempre en esta página.</p></div></details>
+        <details class="qa" data-g="upd"><summary><span class="qa__g">Actualizaciones</span>¿La app me avisa cuando hay una versión nueva?</summary><div><p>Sí, si lo aceptas. En el primer inicio MuZicBit pregunta «¿Quieres que MuZicBit te avise cuando haya una nueva versión?». Si aceptas, revisa cada 24 horas (puedes elegir de 12 horas a 7 días, o solo con Wi-Fi) y te ofrece Descargar, Más tarde u Omitir esta versión. La consulta no envía cookies ni identificadores.</p></div></details>
+        <details class="qa" data-g="upd"><summary><span class="qa__g">Actualizaciones</span>¿Puedo instalar la actualización desde la app?</summary><div><p>En el modo Avanzado, sí: la app descarga el APK, comprueba su tamaño y su huella SHA-256 y abre el instalador de Android. En los demás modos te lleva a esta página para descargarlo.</p></div></details>
+        <details class="qa" data-g="upd"><summary><span class="qa__g">Actualizaciones</span>¿Pierdo mis ajustes al actualizar?</summary><div><p>No al instalar encima. Para cambiar de dispositivo o reinstalar, usa la copia de seguridad en JSON: guarda ajustes, letras, ecualizador, playlists, favoritos y sencillos.</p></div></details>
+        <details class="qa" data-g="upd"><summary><span class="qa__g">Actualizaciones</span>¿Puedo volver a una versión anterior?</summary><div><p>Sí. Las versiones anteriores nunca se eliminan del centro de descargas. Ten en cuenta que Android normalmente no permite instalar una versión más antigua encima de una más nueva, por lo que quizá debas desinstalar primero.</p></div></details>
+        <details class="qa" data-g="comp"><summary><span class="qa__g">Compatibilidad</span>¿En qué dispositivos funciona?</summary><div><p>Necesitas Android 8.0 o superior. La app está preparada para procesadores ARM de 64 bits (arm64-v8a) y de 32 bits (armeabi-v7a), que son los de la gran mayoría de teléfonos y tabletas. Si una versión cambia estos requisitos, lo indicará en sus notas.</p></div></details>
+        <details class="qa" data-g="comp"><summary><span class="qa__g">Compatibilidad</span>¿Necesito conexión a internet para usarlo?</summary><div><p>No para reproducir tu música. MuZicBit es 100% offline salvo funciones opcionales (letras en línea, avisos de actualización, Last.fm y el asistente IA), y todas vienen apagadas.</p></div></details>
+        <details class="qa" data-g="comp"><summary><span class="qa__g">Compatibilidad</span>¿Funciona con Chromecast y Android Auto?</summary><div><p>Sí. Para Chromecast, la app abre un servidor local temporal, protegido con un token por sesión, que solo sirve la cola activa. En Android Auto aparece como app multimedia con tu biblioteca y búsqueda sin conexión.</p></div></details>
+        <details class="qa" data-g="comp"><summary><span class="qa__g">Compatibilidad</span>¿Puedo usar un DAC USB o auriculares Bluetooth?</summary><div><p>Sí. Además, Volumen seguro permite un límite distinto para altavoz, auriculares con cable, Bluetooth y DAC USB.</p></div></details>
+        <details class="qa" data-g="fmt"><summary><span class="qa__g">Formatos</span>¿Qué formatos de audio puedo reproducir?</summary><div><p>FLAC, WAV, AIFF/AIFC, ALAC, MP3, AAC/M4A/MP4, OGG, OPUS, MKA/WebM y DSD (.dsf y .dff sin compresión DST), con resoluciones de hasta 32-bit / 384 kHz.</p></div></details>
+        <details class="qa" data-g="fmt"><summary><span class="qa__g">Formatos</span>¿Hay formatos que no reproduce?</summary><div><p>Sí. WMA, APE (Monkey's Audio), WavPack y TTA aparecen en la biblioteca con su información, pero no se reproducen porque el motor de audio Media3 no los admite. Los DSD comprimidos con DST tampoco son compatibles.</p></div></details>
+        <details class="qa" data-g="fmt"><summary><span class="qa__g">Formatos</span>¿Cómo maneja el DSD?</summary><div><p>Lee archivos .dsf y .dff y los convierte a PCM en coma flotante de 32 bits para reproducirlos en cualquier dispositivo compatible.</p></div></details>
+        <details class="qa" data-g="fmt"><summary><span class="qa__g">Formatos</span>¿Qué formatos de letras acepta?</summary><div><p>.lrc, LRC mejorado, TTML, RichSync JSON y QRC, YRC o KRC en texto plano. MuZicBit no descifra formatos protegidos: si un archivo está cifrado, lo rechaza con un aviso.</p></div></details>
+        <details class="qa" data-g="priv"><summary><span class="qa__g">Privacidad</span>¿MuZicBit recopila mis datos?</summary><div><p>No. La app no tiene telemetría, cookies ni anuncios. Tu biblioteca, tus ajustes y tus estadísticas se quedan en tu dispositivo.</p></div></details>
+        <details class="qa" data-g="priv"><summary><span class="qa__g">Privacidad</span>¿Qué funciones usan internet?</summary><div><p>Solo las opcionales: letras en línea (LRCLIB), avisos de actualización, Last.fm o Libre.fm, valoraciones de MusicBrainz y Discogs, búsqueda de fuentes y el asistente IA. Todas vienen apagadas y puedes limitar varias a Wi-Fi.</p></div></details>
+        <details class="qa" data-g="priv"><summary><span class="qa__g">Privacidad</span>¿El asistente IA necesita una cuenta?</summary><div><p>Necesita tu propia clave de API de DeepSeek, Gemini o un servicio compatible con OpenAI. La app no incluye claves, cifra la tuya en el dispositivo, te muestra exactamente lo que enviará y aplica límites de mensajes y de gasto.</p></div></details>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- 07 · CONTACTO (desde data/site.json, sin datos inventados) -->
+<section class="lab" id="contacto" aria-labelledby="contact-title">
+  <div class="cta-card reveal">
+    <p class="lab__index">07 / Contacto</p>
+    <h2 id="contact-title" class="cta-card__title">Canales oficiales de MuZicBit</h2>
+    <div class="contact" data-contact><p class="ctl-note"><span class="spinner" aria-hidden="true"></span> Cargando…</p></div>
+    <div class="cta-card__actions">
+      <a class="btn btn--primary ripple press" href="#descargas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Ir a descargas</a>
+      <a class="btn btn--glass ripple press" href="MZB/versions.json">Ver versions.json</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__big" aria-hidden="true">MuZic<b>Bit</b></p>
+  <div class="footer__inner">
+    <a class="brand" href="#top" aria-label="MuZicBit, volver arriba">
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#mzb-mark"/></svg>
+      <span class="brand__name">MuZic<b>Bit</b></span>
+    </a>
+    <div class="footer__text">
+      <p>Reproductor de música local Hi-Res para Android 8.0+ · Sitio oficial y centro de descargas. Maked by: Zephyr.</p>
+      <p>HTML · CSS · JavaScript (módulos ES) · Canvas 2D · WebGL · sin backend.</p>
+      <p>© 2026 Zephyr. Todos los derechos reservados. Lenguaje visual y efectos basados en <a href="https://zb.curris.site" rel="noopener">Zephyr Blows</a> (Apache-2.0).</p>
+    </div>
+    <div class="footer__links">
+      <a class="btn btn--ghost btn--sm press" href="#top">Volver arriba</a>
+    </div>
+  </div>
+</footer>
+
+<!-- barra inferior de descarga en móvil -->
+<div class="dock" data-dock hidden>
+  <div class="dock__info"><b data-dock-ver>MuZicBit</b><span data-dock-meta></span></div>
+  <a class="btn btn--primary btn--sm ripple press" href="#descargas" data-dock-btn>Descargar</a>
+</div>
+
+<!-- Ajustes de la página (inspirado en el panel global de ZB) -->
+<div class="drawer-scrim" data-drawer-scrim hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <div class="drawer__head"><h2 id="drawer-title">Ajustes de la página</h2><button class="icon-btn press" type="button" data-drawer-close aria-label="Cerrar ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="drawer__body">
+    <div class="drawer__group"><p class="drawer__label">Color de acento</p><div class="swatches swatches--sm" role="radiogroup" aria-label="Color de acento" data-swatches></div></div>
+    <div class="drawer__group"><p class="drawer__label">Capas y modos</p>
+      <label class="switch"><input type="checkbox" data-pref="ambient" checked><span class="switch__ui"></span><span>Fondo ambiental</span></label>
+      <label class="switch"><input type="checkbox" data-pref="grain" checked><span class="switch__ui"></span><span>Textura de grano</span></label>
+      <label class="switch" data-pref-fine><input type="checkbox" data-pref="cursor" checked><span class="switch__ui"></span><span>Cursor personalizado</span></label>
+      <label class="switch"><input type="checkbox" data-pref="lite"><span class="switch__ui"></span><span>Modo ligero (ahorra batería)</span></label>
+      <label class="switch"><input type="checkbox" data-pref="reduce"><span class="switch__ui"></span><span>Reducir movimiento</span></label>
+    </div>
+    <p class="ctl-note">Las preferencias se guardan sólo en este navegador. En dispositivos modestos el modo ligero se activa solo.</p>
+    <button class="btn-reset" type="button" data-prefs-reset style="margin-left:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg>Restaurar valores</button>
+  </div>
+</aside>
+
+<div class="toaster" data-toaster aria-live="polite" role="status"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mzb-mark" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#111318"/><rect x=".5" y=".5" width="63" height="63" rx="15.5" fill="none" stroke="rgba(255,255,255,.08)"/><g fill="#ffb238"><rect x="12" y="14" width="6" height="36" rx="3"/><rect x="21.5" y="22" width="6" height="20" rx="3"/><rect x="29" y="32" width="6" height="10" rx="3"/><rect x="36.5" y="22" width="6" height="20" rx="3"/><rect x="46" y="14" width="6" height="36" rx="3"/></g></symbol>
+  <symbol id="mzb-mark-live" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#111318"/><rect x=".5" y=".5" width="63" height="63" rx="15.5" fill="none" stroke="rgba(255,255,255,.08)"/><g style="fill:var(--accent)"><rect x="12" y="14" width="6" height="36" rx="3"/><rect x="21.5" y="22" width="6" height="20" rx="3"/><rect x="29" y="32" width="6" height="10" rx="3"/><rect x="36.5" y="22" width="6" height="20" rx="3"/><rect x="46" y="14" width="6" height="36" rx="3"/></g></symbol>
+</svg>
+
+<noscript><p class="noscript">Activa JavaScript para ver el centro de descargas, o consulta directamente el índice <a href="MZB/versions.json">MZB/versions.json</a>.</p></noscript>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

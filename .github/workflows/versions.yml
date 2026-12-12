@@ -1,0 +1,25 @@
+# Regenera MZB/versions.json y version.json (avisos de la app) cuando cambian APK en MZB/.
+name: Índice de versiones
+on:
+  push:
+    paths: ['MZB/**', 'tools/scan-versions.mjs', 'data/site.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/scan-versions.mjs
+      - name: Guardar el índice si cambió
+        run: |
+          if ! git diff --quiet MZB/versions.json version.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add MZB/versions.json version.json
+            git commit -m "Actualizar índice de versiones y version.json"
+            git push
+          fi

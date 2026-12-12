@@ -1,0 +1,132 @@
+/* =========================================================================
+   MuZicBit — componentes: panel «demo» de Zephyr Blows, insignias, estados,
+   avisos (toasts), panel expandible y el kit de efectos (Apache-2.0).
+   ========================================================================= */
+
+/* ---------- Panel de vidrio (marco «demo» de ZB) ---------- */
+.demo { position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: var(--radius-xl); border: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--surface-2), var(--surface)); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur));
+  box-shadow: var(--depth-shadow); overflow: hidden; opacity: 0; transform: translateY(24px) scale(.985);
+  transition: opacity 800ms var(--ease-out), transform 800ms var(--ease-out), border-color var(--t-med); transition-delay: calc(var(--d, 0) * 70ms); }
+.demo.is-visible, .no-js .demo, .reduce-motion .demo { opacity: 1; transform: none; }
+.demo:hover { border-color: var(--border-strong); }
+.demo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1.5px var(--accent); opacity: 0; }
+.demo.is-resetting::after { animation: resetFlash 700ms var(--ease-out); }
+@keyframes resetFlash { 0% { opacity: 1; } 100% { opacity: 0; } }
+.demo__head { padding: 1.15rem 1.25rem .9rem; display: grid; grid-template-columns: 1fr auto; gap: .25rem 1rem; }
+.demo__head h3 { font-family: var(--font-body); font-size: var(--text-lg); font-weight: 700; letter-spacing: -.01em; grid-column: 1; grid-row: 1; min-width: 0; }
+.demo__tag { grid-column: 2; grid-row: 1; align-self: center; font: 500 11px/1 var(--font-mono); color: var(--accent); padding: 5px 7px; border-radius: 6px; background: var(--accent-soft); white-space: nowrap; }
+.demo__head p { grid-column: 1 / -1; color: var(--muted); font-size: var(--text-sm); line-height: 1.5; }
+.demo__stage { position: relative; margin: 0 .75rem; min-height: 240px; border-radius: var(--radius-lg); background: color-mix(in oklab, var(--bg) 70%, transparent); border: 1px solid var(--border); overflow: hidden; isolation: isolate; flex: 1 1 auto; }
+.demo__controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding: 1rem 1.25rem 1.15rem; }
+.demo__body { padding: 0 1.25rem 1.25rem; display: grid; gap: var(--sp-4); }
+.stage-hint { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); font: 500 var(--text-xs) var(--font-mono); color: var(--faint); pointer-events: none; white-space: nowrap; text-transform: uppercase; letter-spacing: .04em; }
+.stage-badge { position: absolute; top: 10px; left: 10px; z-index: 3; font: 500 var(--text-xs) var(--font-mono); color: var(--text); padding: 6px 9px; border-radius: 8px; background: color-mix(in oklab, var(--bg) 70%, transparent); border: 1px solid var(--border); pointer-events: none; }
+.fx-kicker { display: block; font: 500 var(--text-xs) var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+/* Rendimiento (como ZB): los paneles lejos de la pantalla no se pintan */
+.demo { content-visibility: auto; contain-intrinsic-size: auto 520px; }
+.demo--no-cv { content-visibility: visible; }
+@media (pointer: coarse) {
+  .demo { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(180deg, rgba(22, 24, 28, .9), rgba(14, 16, 19, .9)); }
+}
+
+/* ---------- Insignias ---------- */
+.badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.badge { display: inline-flex; align-items: center; gap: .35rem; font: 500 11px/1 var(--font-mono); padding: 5px 7px; border-radius: 6px; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; color: var(--muted); background: var(--surface-2); }
+.badge--stable { color: var(--on-accent); background: var(--accent); box-shadow: 0 0 18px color-mix(in oklab, var(--accent) 35%, transparent); }
+.badge--new { color: var(--accent); background: var(--accent-soft); }
+.badge--pre { color: var(--accent-3); background: color-mix(in oklab, var(--accent-3) 14%, transparent); }
+.badge--warn { color: var(--warn); background: color-mix(in oklab, var(--warn) 12%, transparent); }
+
+/* ---------- Esqueletos y estados ---------- */
+.skel { min-height: 120px; border-radius: var(--radius-xl); border: 1px solid var(--border); background: linear-gradient(100deg, var(--surface) 30%, var(--surface-2) 50%, var(--surface) 70%) 0 0 / 300% 100%; animation: shimmer 1.4s linear infinite; }
+.skel--hero { min-height: 320px; }
+@keyframes shimmer { to { background-position: -300% 0; } }
+.state { display: grid; justify-items: start; gap: var(--sp-3); }
+.state h3 { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 600; letter-spacing: -.01em; }
+.state p { color: var(--muted); max-width: 52ch; }
+
+/* ---------- Avisos (toaster de ZB) ---------- */
+.toaster { position: fixed; z-index: 200; display: flex; flex-direction: column-reverse; gap: 10px; width: min(380px, calc(100vw - 24px)); pointer-events: none; padding: 12px; right: 0; bottom: env(safe-area-inset-bottom); }
+.toast { pointer-events: auto; position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .75rem; padding: .85rem .95rem; border-radius: var(--radius-md); border: 1px solid var(--border-strong); background: color-mix(in oklab, var(--bg-2) 92%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: var(--depth-shadow); font-size: var(--text-sm); animation: toastIn 420ms var(--ease-out); }
+.toast.is-out { animation: toastOut 320ms var(--ease-out) forwards; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+@keyframes toastOut { to { opacity: 0; transform: translateX(40px); } }
+.toast__icon { width: 10px; height: 10px; border-radius: 50%; background: var(--tc, var(--ok)); box-shadow: 0 0 12px var(--tc, var(--ok)); }
+.toast__title { font-weight: 700; }
+.toast__msg { color: var(--muted); font: 400 var(--text-xs)/1.4 var(--font-mono); overflow-wrap: anywhere; }
+.toast__x { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; color: var(--muted); }
+.toast__x:hover { background: var(--surface-2); color: var(--text); }
+.toast__x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.toast__bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--tc, var(--accent)); transform-origin: 0 50%; animation: toastBar var(--life, 3600ms) linear forwards; }
+@keyframes toastBar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (max-width: 640px) { .toaster { left: 50%; right: auto; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 72px); } }
+
+/* ---------- TC·01 Ripple · TC·02 Press ---------- */
+.ripple { position: relative; overflow: hidden; isolation: isolate; }
+.ripple-wave { position: absolute; border-radius: 50%; pointer-events: none; z-index: -1; background: var(--rc, color-mix(in oklab, var(--accent) 30%, transparent)); transform: scale(0); }
+.btn--primary .ripple-wave { z-index: 0; background: rgba(255, 255, 255, .45); mix-blend-mode: soft-light; }
+.press { --press-scale: .95; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.press.is-down { transform: scale(var(--press-scale), calc(2 - var(--press-scale) - .06)); transition-duration: 90ms; transition-timing-function: ease-out; }
+.btn--primary.is-down { box-shadow: 0 2px 10px -4px var(--accent-line), inset 0 2px 6px rgba(0, 0, 0, .3); }
+
+/* ---------- CD·01 Tilt + CD·07 Profundidad ---------- */
+.depth-card { --dz: 40px; transform-style: preserve-3d; will-change: transform; touch-action: pan-y; }
+.depth-l { transform-style: preserve-3d; }
+.depth-l--1 { transform: translateZ(calc(var(--dz) * .2)); }
+.depth-l--3 { transform: translateZ(calc(var(--dz) * .8)); }
+.depth-l--4 { transform: translateZ(var(--dz)); }
+.tilt-glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 5; opacity: var(--go, .2); transition: opacity .3s; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, .14), transparent 55%); mix-blend-mode: screen; }
+
+/* ---------- CD·08 Flip ---------- */
+.flip-card { perspective: 1200px; cursor: pointer; -webkit-tap-highlight-color: transparent; border-radius: var(--radius-lg); }
+.flip-inner { position: relative; height: 100%; transform-style: preserve-3d; transition: transform 800ms var(--ease-spring); }
+.flip-card[aria-pressed='true'] .flip-inner { transform: rotateY(180deg); }
+.flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: var(--radius-lg); overflow: hidden; }
+.flip-back { transform: rotateY(180deg); }
+
+/* ---------- CD·09 Panel expandible (FLIP) ---------- */
+.expand-backdrop { position: fixed; inset: 0; z-index: 130; background: rgba(0, 0, 0, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.expand { position: fixed; z-index: 135; inset: max(4vh, 16px) 50% auto; translate: -50% 0; width: min(820px, calc(100vw - 2 * var(--gutter))); max-height: calc(100dvh - max(8vh, 32px)); overflow: hidden; border-radius: var(--radius-xl); background: color-mix(in oklab, var(--bg-2) 94%, transparent); border: 1px solid var(--border-strong); box-shadow: var(--depth-shadow), var(--glow-shadow); will-change: transform; }
+.expand__inner { display: grid; max-height: inherit; overflow: auto; overscroll-behavior: contain; }
+.is-source { opacity: 0; transition: opacity .2s; }
+@media (max-width: 640px) { .expand { inset: auto 0 0; translate: none; width: 100%; max-height: 88dvh; border-radius: var(--radius-xl) var(--radius-xl) 0 0; } }
+
+/* ---------- TC·05 Mazo deslizable ---------- */
+.swipe-stack { position: relative; touch-action: pan-y; }
+.swipe-card { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; will-change: transform; }
+.swipe-card:active { cursor: grabbing; }
+.stamp { position: absolute; top: 16px; z-index: 3; padding: .3rem .65rem; border-radius: 8px; border: 2px solid currentColor; font: 600 var(--text-xs)/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; opacity: 0; pointer-events: none; background: rgba(7, 8, 10, .8); }
+.stamp--r { right: 16px; color: var(--accent); rotate: 10deg; }
+.stamp--l { left: 16px; color: var(--accent-3); rotate: -10deg; }
+
+/* ---------- TC·06 Carrusel ---------- */
+.car-vp { overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.car-vp.is-dragging { cursor: grabbing; }
+.car-vp.is-dragging .flip-card { pointer-events: none; }
+.car-track { display: flex; gap: var(--sp-4); will-change: transform; margin: 0; padding: 0; list-style: none; }
+.car-slide { flex: none; transition: transform .45s var(--ease-out), opacity .45s; transform: scale(.9); opacity: .45; }
+.car-slide.is-current { transform: scale(1); opacity: 1; }
+.dots { display: flex; align-items: center; gap: 2px; }
+.dot { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: 0; background: none; padding: 0; }
+.dot::before { content: ''; width: 8px; height: 8px; border-radius: 999px; background: var(--border-strong); transition: width .35s var(--ease-out), background-color .2s; }
+.dot[aria-current='true']::before { width: 22px; background: var(--accent); box-shadow: var(--glow-shadow); }
+
+/* ---------- CU·06 Proximidad ---------- */
+.prox { --p: 0; transform: translateY(calc(var(--p) * -4px)) scale(calc(1 + var(--p) * .04)); border-color: color-mix(in oklab, var(--accent) calc(var(--p) * 70%), var(--border)); box-shadow: 0 0 calc(var(--p) * 30px) calc(var(--p) * -6px) color-mix(in oklab, var(--accent) calc(var(--p) * 60%), transparent); }
+
+/* ---------- TC·04 Inclinación táctil ---------- */
+.tt-stage { touch-action: none; cursor: grab; display: grid; place-items: center; perspective: 900px; }
+.tt-stage.is-dragging { cursor: grabbing; }
+.tt-obj { transform-style: preserve-3d; will-change: transform; }
+.tt-obj .tt-shine { background: radial-gradient(circle at calc(50% + var(--sx, 0) * 40%) calc(50% + var(--sy, 0) * 40%), rgba(255, 255, 255, .22), transparent 55%); }
+.tt-obj .tt-layer { transform: translate3d(calc(var(--sx, 0) * -10px), calc(var(--sy, 0) * -10px), 40px); }
+
+/* ---------- 3D·03 Refracción ---------- */
+.lens-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: pan-y; }
+.lens-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 1.5rem; text-align: center; font: 600 var(--text-xl)/1.3 var(--font-display); background: radial-gradient(60% 60% at 50% 40%, var(--accent-soft), transparent 70%); }
+.lens-fallback span { display: block; font: 500 var(--text-xs) var(--font-mono); letter-spacing: .14em; color: var(--accent); }
+.lens-stage.gl-ready .lens-fallback { display: none; }
+/* Dentro de capas 3D (depth-card) un transform en el botón rompe el hit-testing entre
+   pointerdown y pointerup; allí la pulsación se expresa con brillo y sombra interior. */
+.depth-card .press.is-down { transform: none; filter: brightness(.9); box-shadow: inset 0 2px 8px rgba(0,0,0,.35); }
